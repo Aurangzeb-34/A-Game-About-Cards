@@ -1,0 +1,9 @@
+build-linux/
+build-win/
+build-mac/
+build/
+thirdparty/
+*.exe
+*.o
+*.obj
+src/oracleJdk-27/
