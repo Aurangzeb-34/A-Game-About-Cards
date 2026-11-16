@@ -28,7 +28,7 @@ int main(int argc, char* argv[]) {
         48.0f,
         48.0f
     };
-    const float moveSpeed = 420.0f;
+    const float moveSpeed = 1000.0f;
 
     Uint64 lastTicks = SDL_GetTicksNS();
     bool running = true;

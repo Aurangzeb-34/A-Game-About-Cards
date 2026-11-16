@@ -1,0 +1,8 @@
+{
+    "gitdoc.enabled": true,
+    "gitdoc.autoPull": "onPush",
+    "gitdoc.commitOnClose": true,
+    "gitdoc.pushMode": "push",
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 5000
+}
