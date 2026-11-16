@@ -4,7 +4,7 @@
         {
             "label": "Build Both (Linux + Windows)",
             "type": "shell",
-            "command": "cmake -B build-linux -DCMAKE_BUILD_TYPE=Debug && cmake --build build-linux -j$(nproc) && cmake -B build-win -DCMAKE_TOOLCHAIN_FILE=mingw-w64.cmake -DCMAKE_BUILD_TYPE=Release && cmake --build build-win -j$(nproc)",
+            "command": "git pull --rebase --autostash && cmake -B build-linux -DCMAKE_BUILD_TYPE=Debug && cmake --build build-linux -j$(nproc) && cmake -B build-win -DCMAKE_TOOLCHAIN_FILE=mingw-w64.cmake -DCMAKE_BUILD_TYPE=Release && cmake --build build-win -j$(nproc) && (git add -A && git diff-index --quiet HEAD || (git commit -m 'Auto-sync build' && git push))",
             "group": {
                 "kind": "build",
                 "isDefault": true
