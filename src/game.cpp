@@ -11,11 +11,12 @@ int RunGame() {
         return 1;
     }
 
-    // Start with a 16:9 window size; SDL may resize it later.
-    const int WINDOW_W = 1280;
-    const int WINDOW_H = 720;
-
-    SDL_Window* window = SDL_CreateWindow("My Game", WINDOW_W, WINDOW_H, SDL_WINDOW_RESIZABLE);
+    SDL_Window* window = SDL_CreateWindow(
+        "My Game",
+        GameConfig::WindowWidth,
+        GameConfig::WindowHeight,
+        SDL_WINDOW_RESIZABLE
+    );
     if (!window) {
         SDL_Log("Window creation failed: %s", SDL_GetError());
         SDL_Quit();
@@ -26,7 +27,7 @@ int RunGame() {
     // Synchronize rendering with the display refresh rate.
     SDL_SetRenderVSync(renderer, 1);
 
-    Player player(WINDOW_W, WINDOW_H);
+    Player player(GameConfig::WindowWidth, GameConfig::WindowHeight);
 
     // Track elapsed time so movement remains consistent across frame rates.
     Uint64 lastTicks = SDL_GetTicksNS();
@@ -57,14 +58,20 @@ int RunGame() {
             }
         }
 
-        int curW = WINDOW_W;
-        int curH = WINDOW_H;
+        int curW = GameConfig::WindowWidth;
+        int curH = GameConfig::WindowHeight;
         SDL_GetWindowSize(window, &curW, &curH);
 
         player.Update(SDL_GetKeyboardState(nullptr), dt, curW, curH);
 
         // Draw the background, player, and completed frame.
-        SDL_SetRenderDrawColor(renderer, 25, 25, 35, 255);
+        SDL_SetRenderDrawColor(
+            renderer,
+            GameConfig::BackgroundColor.red,
+            GameConfig::BackgroundColor.green,
+            GameConfig::BackgroundColor.blue,
+            GameConfig::BackgroundColor.alpha
+        );
         SDL_RenderClear(renderer);
         player.Render(renderer);
         SDL_RenderPresent(renderer);
