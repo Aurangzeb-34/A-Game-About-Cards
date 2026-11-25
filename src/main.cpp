@@ -94,10 +94,10 @@ int main(int argc, char* argv[]) {
         player.y = std::clamp(player.y, 0.0f, static_cast<float>(curH) - player.h);
 
         // Draw a dark background, the player, and present the completed frame.
-        SDL_SetRenderDrawColor(renderer, 25, 25, 35, 100);
+        SDL_SetRenderDrawColor(renderer, 25, 25, 35, 255);
         SDL_RenderClear(renderer);
 
-        SDL_SetRenderDrawColor(renderer, 80, 210, 255, 255);
+        SDL_SetRenderDrawColor(renderer, 80, 210, 255, 100);
         SDL_RenderFillRect(renderer, &player);
 
         SDL_RenderPresent(renderer);
