@@ -11,5 +11,5 @@ public:
 
 private:
     SDL_FRect bounds_;
-    const float moveSpeed_ = 1000.0f;
+    const float moveSpeed_ = 500.0f;
 };
