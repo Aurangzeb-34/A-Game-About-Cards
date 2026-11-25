@@ -11,7 +11,11 @@ set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
 
 add_subdirectory(thirdparty/SDL)
 
-add_executable(MyGame WIN32 src/main.cpp)
+add_executable(MyGame WIN32
+    src/main.cpp
+    src/game.cpp
+    src/player.cpp
+)
 target_link_libraries(MyGame PRIVATE SDL3::SDL3)
 
 if(MINGW)
