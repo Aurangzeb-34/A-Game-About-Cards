@@ -15,7 +15,6 @@ add_executable(MyGame WIN32
     src/main.cpp
     src/game.cpp
     src/player.cpp
-    src/double_pendulum.cpp
 )
 target_link_libraries(MyGame PRIVATE SDL3::SDL3)
 

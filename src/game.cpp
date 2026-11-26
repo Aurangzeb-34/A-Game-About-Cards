@@ -3,7 +3,6 @@
 #include <SDL3/SDL.h>
 
 #include "player.h"
-#include "double_pendulum.h"
 
 int RunGame() {
     // Initialize SDL subsystems needed by the window and game.
@@ -29,7 +28,6 @@ int RunGame() {
     SDL_SetRenderVSync(renderer, 1);
 
     Player player(GameConfig::WindowWidth, GameConfig::WindowHeight);
-    DoublePendulum pendulum;
 
     // Track elapsed time so movement remains consistent across frame rates.
     Uint64 lastTicks = SDL_GetTicksNS();
@@ -65,7 +63,6 @@ int RunGame() {
         SDL_GetWindowSize(window, &curW, &curH);
 
         player.Update(SDL_GetKeyboardState(nullptr), dt, curW, curH);
-        pendulum.Update(SDL_GetKeyboardState(nullptr), dt, curW, curH);
 
         // Draw the background, player, and completed frame.
         SDL_SetRenderDrawColor(
@@ -77,7 +74,6 @@ int RunGame() {
         );
         SDL_RenderClear(renderer);
         player.Render(renderer);
-        pendulum.Render(renderer, curW, curH);
         SDL_RenderPresent(renderer);
     }
 
