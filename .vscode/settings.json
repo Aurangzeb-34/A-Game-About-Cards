@@ -4,5 +4,6 @@
     "gitdoc.commitOnClose": true,
     "gitdoc.pushMode": "push",
     "files.autoSave": "afterDelay",
-    "files.autoSaveDelay": 5000
+    "files.autoSaveDelay": 5000,
+    "java.import.gradle.java.home": "/usr/lib/jvm/java-17-openjdk-amd64"
 }
