@@ -5,5 +5,5 @@
     "gitdoc.pushMode": "push",
     "files.autoSave": "afterDelay",
     "files.autoSaveDelay": 5000,
-    "jdk.project.jdkhome": "/usr/lib/jvm/java-17-openjdk-amd64"
+    "jdk.project.jdkhome": "${workspaceFolder}/thirdparty/oracleJdk-27"
 }
