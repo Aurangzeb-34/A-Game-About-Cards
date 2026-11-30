@@ -9,5 +9,6 @@
     "java.import.gradle.java.home": "/home/aurangzeb/VSCode/MyGame/thirdparty/oracleJdk-27",
     "java.import.exclusions": [
         "**/thirdparty/SDL/android-project/**"
-    ]
+    ],
+    "java.import.gradle.enabled": false
 }
