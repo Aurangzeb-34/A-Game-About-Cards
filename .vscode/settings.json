@@ -6,5 +6,8 @@
     "files.autoSave": "afterDelay",
     "files.autoSaveDelay": 5000,
     "jdk.project.jdkhome": "${workspaceFolder}/thirdparty/oracleJdk-27",
-    "java.import.gradle.java.home": "/home/aurangzeb/VSCode/MyGame/thirdparty/oracleJdk-27"
+    "java.import.gradle.java.home": "/home/aurangzeb/VSCode/MyGame/thirdparty/oracleJdk-27",
+    "java.import.exclusions": [
+        "**/thirdparty/SDL/android-project/**"
+    ]
 }
