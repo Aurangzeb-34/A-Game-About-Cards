@@ -20,7 +20,7 @@ int RunGame() {
     if (!window) {
         SDL_Log("Window creation failed: %s", SDL_GetError());
         SDL_Quit();
-        return 1;
+        return 2;
     }
 
     SDL_Renderer* renderer = SDL_CreateRenderer(window, nullptr);
@@ -80,5 +80,5 @@ int RunGame() {
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();
-    return 1;
+    return 0;
 }
