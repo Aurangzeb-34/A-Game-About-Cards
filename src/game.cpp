@@ -80,5 +80,5 @@ int RunGame() {
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();
-    return 11;
+    return 0b00100011;
 }
