@@ -1,3 +1,6 @@
 code 0:
+
+All 1000 codes refer to the window creation.
+
 code 1001: SDL_Init failed
 code 1002: Window creation failed
