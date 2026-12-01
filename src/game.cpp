@@ -8,7 +8,7 @@ int RunGame() {
     // Initialize SDL subsystems needed by the window and game.
     if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMEPAD)) {
         SDL_Log("SDL_Init failed: %s", SDL_GetError());
-        return 1.1;
+        return 11;
     }
 
     SDL_Window* window = SDL_CreateWindow(
@@ -20,7 +20,7 @@ int RunGame() {
     if (!window) {
         SDL_Log("Window creation failed: %s", SDL_GetError());
         SDL_Quit();
-        return 1.2;
+        return 12;
     }
 
     SDL_Renderer* renderer = SDL_CreateRenderer(window, nullptr);
@@ -80,5 +80,5 @@ int RunGame() {
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();
-    return 1.6;
+    return 0;
 }
