@@ -1,5 +1,6 @@
 #include "game.h"
 
+#include <iostream>
 #include <SDL3/SDL.h>
 
 #include "player.h"
@@ -8,7 +9,7 @@ int RunGame() {
     // Initialize SDL subsystems needed by the window and game.
     if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMEPAD)) {
         SDL_Log("SDL_Init failed: %s", SDL_GetError());
-        return 1001;
+        return 10;
     }
 
     SDL_Window* window = SDL_CreateWindow(
@@ -20,7 +21,7 @@ int RunGame() {
     if (!window) {
         SDL_Log("Window creation failed: %s", SDL_GetError());
         SDL_Quit();
-        return 1002;
+        return 11;
     }
 
     SDL_Renderer* renderer = SDL_CreateRenderer(window, nullptr);
@@ -80,5 +81,6 @@ int RunGame() {
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();
-    return 0b00100011;
+    std::cout << "Game exited successfully." << std::endl;
+    return 0;
 }

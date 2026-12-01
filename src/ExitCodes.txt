@@ -1,6 +1,13 @@
-code 0:
+0:      Success / Clean Exit
+1:      General Error
+2:      CLI / Launch Error
 
-All 1000 codes refer to the window creation.
+1x:     Window & Graphics.
+10:     SDL_Init failed
+11:     Window creation failed
 
-code 1001: SDL_Init failed
-code 1002: Window creation failed
+2x:     Audio
+
+3x:     Assets & I/O
+
+4x:     Input & Networking
