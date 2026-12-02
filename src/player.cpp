@@ -69,8 +69,8 @@ void Player::Update(const bool* keys, float dt, int windowWidth, int windowHeigh
     if (bounds_.y + bounds_.h > windowHeight)   {bounds_.y = windowHeight - bounds_.h; velY = 0;}
 
 
-    bounds_.x = std::clamp(bounds_.x, 0.0f, static_cast<float>(windowWidth) - bounds_.w);
-    bounds_.y = std::clamp(bounds_.y, 0.0f, static_cast<float>(windowHeight) - bounds_.h);
+    //bounds_.x = std::clamp(bounds_.x, 0.0f, static_cast<float>(windowWidth) - bounds_.w);
+    //bounds_.y = std::clamp(bounds_.y, 0.0f, static_cast<float>(windowHeight) - bounds_.h);
 }
 
 void Player::Render(SDL_Renderer* renderer) const {
