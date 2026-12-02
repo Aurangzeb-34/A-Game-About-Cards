@@ -1,0 +1,1 @@
+cmake -B build-linux -DCMAKE_BUILD_TYPE=Debug && cmake --build build-linux -j$(nproc) && ./build-linux/MyGame

@@ -11,6 +11,6 @@ public:
 
 private:
     SDL_FRect bounds_;
-    const float moveSpeed_ = 500.0f;
+    const float moveSpeed_ = 100.0f;
     inline static constexpr SDL_Color color_{80, 210, 255, 255};
 };
