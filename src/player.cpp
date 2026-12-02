@@ -65,8 +65,8 @@ void Player::Update(const bool* keys, float dt, int windowWidth, int windowHeigh
     // Keep the player inside the visible window and reset their velocity if the hit the edge.
     if (bounds_.x < 0) {bounds_.x = 0; velX = 0;}
     if (bounds_.y < 0) {bounds_.y = 0; velY = 0;}
-    if (bounds_.x + bounds_.w > windowWidth)    {bounds_.x = 0;}
-    if (bounds_.y + bounds_.h > windowHeight)   {}
+    if (bounds_.x + bounds_.w > windowWidth)    {bounds_.x = windowWidth - bounds_.w; velX = 0;}
+    if (bounds_.y + bounds_.h > windowHeight)   {bounds_.y = windowHeight - bounds_.h; velY = 0;}
 
 
     bounds_.x = std::clamp(bounds_.x, 0.0f, static_cast<float>(windowWidth) - bounds_.w);
