@@ -2,7 +2,6 @@
 
 #include <algorithm>
 #include <cmath>
-#include <iostream>
 
 Player::Player(int windowWidth, int windowHeight)
     : bounds_{
@@ -13,27 +12,26 @@ Player::Player(int windowWidth, int windowHeight)
       } {}
 
 void Player::Update(const bool* keys, float dt, int windowWidth, int windowHeight) {
-    static int tick = 0;
-    tick += 1;
-    static int count = 30;
-    //if (tick % count == 0) std::cout << dirY << std::endl;
+    constexpr float referenceFrameRate = 60.0f;
+    constexpr float frictionPerFrame = 0.95f;
+    constexpr float maxSpeed = 10000.0f;
+    constexpr float gravity = 12000.0f;
+    constexpr float jumpVelocity = 5000.0f;
 
-    // Define variables for movement.
-    static const float friction = 1.1f;
-    static const float maxSpeed = 10000.0f;
-    static const float gravity = 5.0f;
-    static const float jumpHeight = 50.0f;
+    const bool jumpDown = keys[SDL_SCANCODE_W] || keys[SDL_SCANCODE_UP];
+    const bool grounded = bounds_.y + bounds_.h >= static_cast<float>(windowHeight);
+    if (grounded) {
+        bounds_.y = windowHeight - bounds_.h;
+        if (velocityY_ > 0.0f) velocityY_ = 0.0f;
+    }
 
-    static float velX = 0.0f;
-    static float velY = 0.0f;
-    // Appy grravity.
-    velY += gravity;
+    const bool jumpStarted = jumpDown && !jumpHeld_ && grounded;
+    if (jumpStarted) velocityY_ = -jumpVelocity;
+    jumpHeld_ = jumpDown;
 
     float dirX = 0.0f;
     float dirY = 0.0f;
 
-    // Read the current keyboard state and support both key layouts.
-    if ((keys[SDL_SCANCODE_W] || keys[SDL_SCANCODE_UP]) && bounds_.y  + bounds_.h == windowHeight)    {dirY -= 1.0f; velY = 0.0f;}
     if (keys[SDL_SCANCODE_S] || keys[SDL_SCANCODE_DOWN])  dirY += 1.0f;
     if (keys[SDL_SCANCODE_A] || keys[SDL_SCANCODE_LEFT])  dirX -= 1.0f;
     if (keys[SDL_SCANCODE_D] || keys[SDL_SCANCODE_RIGHT]) dirX += 1.0f;
@@ -44,33 +42,26 @@ void Player::Update(const bool* keys, float dt, int windowWidth, int windowHeigh
         dirX /= length;
         dirY /= length;
     }
-    if (dirY < 0) dirY = -jumpHeight;
 
-    // Add the normalized direction to the player velocity.
-    velX += dirX;
-    velY += dirY;
+    const float acceleration = moveSpeed_ * referenceFrameRate;
+    velocityX_ += dirX * acceleration * dt;
+    if (!grounded || jumpStarted) velocityY_ += gravity * dt;
+    velocityY_ += dirY * acceleration * dt;
 
-    // Apply friction to slow the player.
-    velX /= friction;
-    velY /= friction;
+    const float friction = std::pow(frictionPerFrame, dt * referenceFrameRate);
+    velocityX_ *= friction;
+    velocityY_ *= friction;
 
-    // Appy speed cap.
-    velX = std::clamp(velX, -maxSpeed, maxSpeed);
-    velY = std::clamp(velY, -maxSpeed, maxSpeed);
+    velocityX_ = std::clamp(velocityX_, -maxSpeed, maxSpeed);
+    velocityY_ = std::clamp(velocityY_, -maxSpeed, maxSpeed);
 
-    // Move the player using frame-independent time.
-    bounds_.x += velX * moveSpeed_ * dt;
-    bounds_.y += velY * moveSpeed_ * dt;
+    bounds_.x += velocityX_ * dt;
+    bounds_.y += velocityY_ * dt;
 
-    // Keep the player inside the visible window and reset their velocity if the hit the edge.
-    if (bounds_.x < 0) {bounds_.x = 0; velX = 0;}
-    if (bounds_.y < 0) {bounds_.y = 0; velY = 0;}
-    if (bounds_.x + bounds_.w > windowWidth)    {bounds_.x = windowWidth - bounds_.w; velX = 0;}
-    if (bounds_.y + bounds_.h > windowHeight)   {bounds_.y = windowHeight - bounds_.h; velY = 0;}
-
-
-    //bounds_.x = std::clamp(bounds_.x, 0.0f, static_cast<float>(windowWidth) - bounds_.w);
-    //bounds_.y = std::clamp(bounds_.y, 0.0f, static_cast<float>(windowHeight) - bounds_.h);
+    if (bounds_.x < 0) {bounds_.x = 0; velocityX_ = 0;}
+    if (bounds_.y < 0) {bounds_.y = 0; velocityY_ = 0;}
+    if (bounds_.x + bounds_.w > windowWidth)    {bounds_.x = windowWidth - bounds_.w; velocityX_ = 0;}
+    if (bounds_.y + bounds_.h > windowHeight)   {bounds_.y = windowHeight - bounds_.h; velocityY_ = 0;}
 }
 
 void Player::Render(SDL_Renderer* renderer) const {
