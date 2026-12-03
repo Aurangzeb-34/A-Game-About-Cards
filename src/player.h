@@ -14,6 +14,5 @@ private:
     const float moveSpeed_ = 100.0f;
     float velocityX_ = 0.0f;
     float velocityY_ = 0.0f;
-    bool jumpHeld_ = true;
     inline static constexpr SDL_Color color_{80, 210, 255, 255};
 };

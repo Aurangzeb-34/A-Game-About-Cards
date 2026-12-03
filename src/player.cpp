@@ -13,21 +13,21 @@ Player::Player(int windowWidth, int windowHeight)
 
 void Player::Update(const bool* keys, float dt, int windowWidth, int windowHeight) {
     constexpr float referenceFrameRate = 60.0f;
-    constexpr float frictionPerFrame = 0.95f;
+    constexpr float frictionPerFrame = 0.0f; // 1 means no friction, 0 means full stop in one frame.
     constexpr float maxSpeed = 10000.0f;
     constexpr float gravity = 12000.0f;
     constexpr float jumpVelocity = 5000.0f;
 
     const bool jumpDown = keys[SDL_SCANCODE_W] || keys[SDL_SCANCODE_UP];
     const bool grounded = bounds_.y + bounds_.h >= static_cast<float>(windowHeight);
+
     if (grounded) {
         bounds_.y = windowHeight - bounds_.h;
         if (velocityY_ > 0.0f) velocityY_ = 0.0f;
     }
 
-    const bool jumpStarted = jumpDown && !jumpHeld_ && grounded;
+    const bool jumpStarted = jumpDown && grounded;
     if (jumpStarted) velocityY_ = -jumpVelocity;
-    jumpHeld_ = jumpDown;
 
     float dirX = 0.0f;
     float dirY = 0.0f;
