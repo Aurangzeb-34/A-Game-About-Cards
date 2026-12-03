@@ -5,10 +5,10 @@
 
 Player::Player(int windowWidth, int windowHeight)
     : bounds_{
-          (windowWidth - 48.0f) * 0.5f,
-          (windowHeight - 48.0f) * 0.5f,
-          48.0f,
-          48.0f
+          (windowWidth - playerSize_) * 0.5f,
+          (windowHeight - playerSize_) * 0.5f,
+          playerSize_,
+          playerSize_
       } {}
 
 void Player::Update(const bool* keys, float dt, int windowWidth, int windowHeight) {
