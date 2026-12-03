@@ -15,8 +15,8 @@ void Player::Update(const bool* keys, float dt, int windowWidth, int windowHeigh
     constexpr float referenceFrameRate = 60.0f;
     constexpr float frictionPerFrame = 0.85f; // 1 means no friction, 0 means full stop in one frame.
     constexpr float maxSpeed = 10000.0f;
-    constexpr float gravity = 20000.0f;
-    constexpr float jumpVelocity = 5000.0f;
+    constexpr float gravity = 10000.0f;
+    constexpr float jumpVelocity = 3000.0f;
 
     const bool jumpDown = keys[SDL_SCANCODE_W] || keys[SDL_SCANCODE_UP];
     const bool grounded = bounds_.y + bounds_.h >= static_cast<float>(windowHeight);
