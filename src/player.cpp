@@ -13,7 +13,7 @@ Player::Player(int windowWidth, int windowHeight)
 
 void Player::Update(const bool* keys, float dt, int windowWidth, int windowHeight) {
     constexpr float referenceFrameRate = 60.0f;
-    constexpr float frictionPerFrame = 0.85f; // 1 means no friction, 0 means full stop in one frame.
+    constexpr float frictionPerFrame = 0.85f; // 1 means no friction, 0 means full stop in one .
     constexpr float maxSpeed = 10000.0f;
     constexpr float gravity = 15000.0f;
     constexpr float jumpVelocity = 5000.0f;
