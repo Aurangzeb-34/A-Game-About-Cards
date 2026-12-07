@@ -6,6 +6,9 @@
 #include "player.h"
 
 int RunGame() {
+
+    // Window and renderer setup.
+
     // Initialize SDL subsystems needed by the window and game.
     if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMEPAD)) {
         SDL_Log("SDL_Init failed: %s", SDL_GetError());
@@ -27,6 +30,8 @@ int RunGame() {
     SDL_Renderer* renderer = SDL_CreateRenderer(window, nullptr);
     // Synchronize rendering with the display refresh rate.
     SDL_SetRenderVSync(renderer, 1);
+
+
 
     Player player(GameConfig::WindowWidth, GameConfig::WindowHeight);
 
