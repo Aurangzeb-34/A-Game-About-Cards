@@ -13,7 +13,7 @@ int RunGame() {
     }
 
     SDL_Window* window = SDL_CreateWindow(
-        "My Game",
+        "A Game About Cards",
         GameConfig::WindowWidth,
         GameConfig::WindowHeight,
         SDL_WINDOW_RESIZABLE
