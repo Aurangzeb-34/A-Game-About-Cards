@@ -11,9 +11,5 @@ public:
 
 private:
     SDL_FRect bounds_;
-    inline static constexpr float playerSize_ = 48.0f;
-    const float moveSpeed_ = 200.0f;
-    float velocityX_ = 0.0f;
-    float velocityY_ = 0.0f;
     inline static constexpr SDL_Color color_{80, 210, 255, 255};
 };
