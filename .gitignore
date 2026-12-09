@@ -7,4 +7,3 @@ thirdparty/
 *.o
 *.obj
 src/oracleJdk-27/
-!thirdparty/SDL/include/build_config/
