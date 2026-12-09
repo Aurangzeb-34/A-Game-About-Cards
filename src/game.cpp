@@ -28,7 +28,7 @@ int RunGame() {
     }
 
     SDL_Renderer* renderer = SDL_CreateRenderer(window, nullptr);
-    // Synchronize rendering with the display refresh rate.
+    // Synchronize rendering with the display refresh rate or in other words, enables VSync.
     SDL_SetRenderVSync(renderer, 1);
 
 
