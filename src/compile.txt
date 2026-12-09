@@ -1,1 +1,1 @@
-cmake -B build-linux -DCMAKE_BUILD_TYPE=Debug && cmake --build build-linux -j$(nproc) && ./build-linux/A-Game-About-Cards
+cmake -B build-linux -DCMAKE_BUILD_TYPE=Debug && cmake --build build-linux -j$(nproc) && ./build-linux/The-Brass-Crucible
