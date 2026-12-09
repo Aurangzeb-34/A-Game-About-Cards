@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(A-Game-About-Cards LANGUAGES CXX)
+project(The-Brass-Crucible LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -11,15 +11,15 @@ set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
 
 add_subdirectory(thirdparty/SDL)
 
-add_executable(A-Game-About-Cards WIN32
+add_executable(The-Brass-Crucible WIN32
     src/main.cpp
     src/game.cpp
     src/player.cpp
 )
-target_link_libraries(A-Game-About-Cards PUBLIC SDL3::SDL3)
+target_link_libraries(The-Brass-Crucible PUBLIC SDL3::SDL3)
 
 if(MINGW)
-    target_link_options(A-Game-About-Cards PUBLIC -static -static-libgcc -static-libstdc++)
+    target_link_options(The-Brass-Crucible PUBLIC -static -static-libgcc -static-libstdc++)
 elseif(UNIX AND NOT APPLE)
-    target_link_options(A-Game-About-Cards PUBLIC -static-libgcc -static-libstdc++)
+    target_link_options(The-Brass-Crucible PUBLIC -static-libgcc -static-libstdc++)
 endif()
