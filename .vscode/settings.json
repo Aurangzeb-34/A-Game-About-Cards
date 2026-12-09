@@ -7,5 +7,5 @@
     "files.autoSaveDelay": 5000,
     "jdk.project.jdkhome": "${workspaceFolder}/thirdparty/oracleJdk-27",
     "java.import.gradle.java.home": "/home/aurangzeb/VSCode/The-Brass-Crucible/thirdparty/oracleJdk-27",
-    "vim.useCtrlKeys": false
+     "vim.useCtrlKeys": false
 }
