@@ -16,7 +16,7 @@ int RunGame() {
     }
 
     SDL_Window* window = SDL_CreateWindow(
-        "A Game About Cards",
+        "The Brass Crucible",
         GameConfig::WindowWidth,
         GameConfig::WindowHeight,
         SDL_WINDOW_RESIZABLE
