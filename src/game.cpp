@@ -27,24 +27,40 @@ int RunGame() {
         return 11;
     }
 
+    // Create a renderer for the window, which will handle drawing to the screen.
     SDL_Renderer* renderer = SDL_CreateRenderer(window, nullptr);
+    if (!renderer) {
+        SDL_Log("Renderer creation failed: %s", SDL_GetError());
+        SDL_DestroyWindow(window);
+        SDL_Quit();
+        return 12;
+    }
+
     // Synchronize rendering with the display refresh rate or in other words, enables VSync.
     SDL_SetRenderVSync(renderer, 1);
 
 
 
+
+
+    // Create a player object to manage its state and rendering.
     Player player(GameConfig::WindowWidth, GameConfig::WindowHeight);
 
-    // Track elapsed time so movement remains consistent across frame rates.
+
+
+    // Track elapsed time so animations can remain consistent across frame rates.
     Uint64 lastTicks = SDL_GetTicksNS();
     bool running = true;
     bool isFullscreen = false;
     SDL_Event event;
 
+    
+
+    //Core game loop: process events, update game state, and render.
     while (running) {
         // Convert nanoseconds into seconds and cap unusually large delays.
         Uint64 currentTicks = SDL_GetTicksNS();
-        float dt = static_cast<float>(currentTicks - lastTicks) / 1'000'000'000.0f;
+        float dt = static_cast<float>(currentTicks - lastTicks) / 1'000'000'000.0f; // dt stands for delta time, the time elapsed since the last frame.
         lastTicks = currentTicks;
         if (dt > 0.05f) dt = 0.05f;
 

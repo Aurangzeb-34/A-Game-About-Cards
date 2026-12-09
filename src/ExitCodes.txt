@@ -5,6 +5,7 @@
 1x:     Window & Graphics.
 10:     SDL_Init failed
 11:     Window creation failed
+12:     Renderer creation failed
 
 2x:     Audio
 
