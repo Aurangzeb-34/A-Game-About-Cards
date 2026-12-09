@@ -12,7 +12,7 @@ struct Color {
 
 inline constexpr int WindowWidth = 1280;
 inline constexpr int WindowHeight = 720;
-inline constexpr Color BackgroundColor{25, 25, 25, 255};
+inline constexpr Color BackgroundColor{25, 35, 35, 255};
 }
 
 int RunGame();
