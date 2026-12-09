@@ -5,7 +5,7 @@
             "name": "Build All & Play (Linux)",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/build-linux/A-Game-About-Cards",
+            "program": "${workspaceFolder}/build-linux/The-Brass-Crucible",
             "args": [],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
