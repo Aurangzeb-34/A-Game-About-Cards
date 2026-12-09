@@ -7,7 +7,7 @@
 Player::Player(int windowWidth, int windowHeight) {}
 
 void Player::Update(const bool* keys, float dt, int windowWidth, int windowHeight) {
-    std::cout << keys << std::endl;
+    std::cout << keys[SDL_SCANCODE_UP] << std::endl;
 }
 
 void Player::Render(SDL_Renderer* renderer) const {
