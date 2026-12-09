@@ -54,7 +54,7 @@ int RunGame() {
     bool isFullscreen = false;
     SDL_Event event;
 
-    
+
 
     //Core game loop: process events, update game state, and render.
     while (running) {
