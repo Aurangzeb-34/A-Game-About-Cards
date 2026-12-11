@@ -44,7 +44,7 @@ int RunGame() {
 
 
     // Create a player object to manage its state and rendering.
-    Player player(GameConfig::WindowWidth, GameConfig::WindowHeight);
+    Player player;
 
 
 
